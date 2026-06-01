@@ -1,17 +1,11 @@
-#create a project on coffee machine which will print the hash images of that specific classes like latte , matcha , americano , etc. where coffee is the abstract class and remaining are the encapsulated one which is wrapped within the coffee and the recipe of this would be created using inheritance properties . write a python code to execute this coffee machine on the terminal.
-
 from abc import ABC, abstractmethod
 
-
-
-class Coffee():
+# Abstract Coffee Class
+class Coffee(ABC):
 
     def __init__(self, name, price):
-
-
         self.__name = name
         self.__price = price
-
 
     def get_name(self):
         return self.__name
@@ -19,18 +13,14 @@ class Coffee():
     def get_price(self):
         return self.__price
 
-
     def show_bill(self):
         print(f"\nTotal Price: ₹{self.__price}")
-
 
     @abstractmethod
     def recipe(self):
         pass
 
-
     def coffee_art(self):
-
         print(r"""
            ( (
             ) )
@@ -40,53 +30,45 @@ class Coffee():
           `----'
         """)
 
-
-
+# Latte Class
 class Latte(Coffee):
 
     def __init__(self):
         super().__init__("Latte", 180)
 
     def recipe(self):
-
         print("\nPreparing Latte...")
         print("Adding Espresso")
         print("Adding Milk")
         print("Adding Foam")
 
-
-
+# Americano Class
 class Americano(Coffee):
 
     def __init__(self):
         super().__init__("Americano", 150)
 
     def recipe(self):
-
         print("\nPreparing Americano...")
         print("Adding Espresso")
         print("Adding Hot Water")
 
-
-
+# Matcha Class
 class Matcha(Coffee):
 
     def __init__(self):
         super().__init__("Matcha", 200)
 
     def recipe(self):
-
         print("\nPreparing Matcha...")
         print("Adding Matcha Powder")
         print("Adding Milk")
         print("Adding Sugar")
 
-
-
+# Coffee Machine Class
 class CoffeeMachine:
 
     def serve(self, coffee):
-
         print("\n========================")
         print(f"Serving {coffee.get_name()}")
         print("========================")
@@ -97,13 +79,12 @@ class CoffeeMachine:
 
         print("\nCoffee Ready ☕")
 
-
+# Main Function
 def main():
 
     machine = CoffeeMachine()
 
     while True:
-
         print("\n====== COFFEE MENU ======")
         print("1. Latte")
         print("2. Americano")
@@ -130,8 +111,6 @@ def main():
             continue
 
         machine.serve(coffee)
-
-
 
 if __name__ == "__main__":
     main()
