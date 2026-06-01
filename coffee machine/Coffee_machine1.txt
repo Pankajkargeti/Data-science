@@ -1,0 +1,137 @@
+#create a project on coffee machine which will print the hash images of that specific classes like latte , matcha , americano , etc. where coffee is the abstract class and remaining are the encapsulated one which is wrapped within the coffee and the recipe of this would be created using inheritance properties . write a python code to execute this coffee machine on the terminal.
+
+from abc import ABC, abstractmethod
+
+
+
+class Coffee():
+
+    def __init__(self, name, price):
+
+
+        self.__name = name
+        self.__price = price
+
+
+    def get_name(self):
+        return self.__name
+
+    def get_price(self):
+        return self.__price
+
+
+    def show_bill(self):
+        print(f"\nTotal Price: ₹{self.__price}")
+
+
+    @abstractmethod
+    def recipe(self):
+        pass
+
+
+    def coffee_art(self):
+
+        print(r"""
+           ( (
+            ) )
+         ........_
+         |      |_|
+         \      /
+          `----'
+        """)
+
+
+
+class Latte(Coffee):
+
+    def __init__(self):
+        super().__init__("Latte", 180)
+
+    def recipe(self):
+
+        print("\nPreparing Latte...")
+        print("Adding Espresso")
+        print("Adding Milk")
+        print("Adding Foam")
+
+
+
+class Americano(Coffee):
+
+    def __init__(self):
+        super().__init__("Americano", 150)
+
+    def recipe(self):
+
+        print("\nPreparing Americano...")
+        print("Adding Espresso")
+        print("Adding Hot Water")
+
+
+
+class Matcha(Coffee):
+
+    def __init__(self):
+        super().__init__("Matcha", 200)
+
+    def recipe(self):
+
+        print("\nPreparing Matcha...")
+        print("Adding Matcha Powder")
+        print("Adding Milk")
+        print("Adding Sugar")
+
+
+
+class CoffeeMachine:
+
+    def serve(self, coffee):
+
+        print("\n========================")
+        print(f"Serving {coffee.get_name()}")
+        print("========================")
+
+        coffee.coffee_art()
+        coffee.recipe()
+        coffee.show_bill()
+
+        print("\nCoffee Ready ☕")
+
+
+def main():
+
+    machine = CoffeeMachine()
+
+    while True:
+
+        print("\n====== COFFEE MENU ======")
+        print("1. Latte")
+        print("2. Americano")
+        print("3. Matcha")
+        print("4. Exit")
+
+        choice = input("\nEnter Choice: ")
+
+        if choice == "1":
+            coffee = Latte()
+
+        elif choice == "2":
+            coffee = Americano()
+
+        elif choice == "3":
+            coffee = Matcha()
+
+        elif choice == "4":
+            print("\nThank You!")
+            break
+
+        else:
+            print("\nInvalid Choice")
+            continue
+
+        machine.serve(coffee)
+
+
+
+if __name__ == "__main__":
+    main()
